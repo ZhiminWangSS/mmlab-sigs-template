@@ -1,0 +1,111 @@
+\pdfoutput=1
+\documentclass{mmlab-sigs}
+\usepackage{tikz,fontawesome5}
+\usetikzlibrary{arrows.meta,positioning}
+\labname{mmlab@SIGS}
+\lablogo{assets/mmlab-sigs-logo.pdf}
+\universitylogo{assets/tsinghua-logo.png}
+\title{mmlab@SIGS: A Unified Template for Research Papers}
+\author{First Author\textsuperscript{*}\quad Second Author\textsuperscript{*}\quad Third Author}
+\affiliations{mmlab@SIGS}
+\authornotes{* Equal contribution. Correspondence: \href{mailto:author@example.org}{author@example.org}}
+\date{18 December 2026}
+\paperabstract{A research paper should make its central idea easy to find and its evidence easy to examine. This document introduces a shared visual language for laboratory preprints, combining a clear title hierarchy, a restrained deep blue accent, and a readable single-column layout. The example demonstrates author affiliations, mathematical notation, diagrams, tables, citations, and supplementary material. Typography separates navigation from continuous reading: sans-serif headings guide the reader, while serif body text supports longer technical arguments. All examples and numerical values are illustrative. Replace the sample content and identity fields before using this template for a research submission.}
+\paperlinks{\href{https://example.org/project}{\faGlobe\enspace\textbf{Project}}\qquad
+  \href{https://example.org/code}{\faGithub\enspace\textbf{Code}}}
+\captionsetup[figure]{name=Fig.}
+\begin{document}
+\maketitle
+\section{Introduction}
+A consistent paper template gives a laboratory a recognizable identity across projects. That identity should remain visible in a first-page preview and unobtrusive during close reading. Here, a fine rule separates the logos from the title, a pale abstract panel distinguishes the summary, and numbered blue headings organize the argument.
+
+This sample is also a working LaTeX document. It demonstrates common research components without depending on externally installed system fonts. Standard references such as \citet{vaswani2017attention} illustrate the citation style; \cref{fig:workflow,tab:results} demonstrate linked cross-references.
+\subsection{Design principles}
+\begin{itemize}
+\item \textbf{Recognizable:} use one accent color consistently across headings and links.
+\item \textbf{Readable:} preserve generous margins, quiet page furniture, and clear captions.
+\item \textbf{Reusable:} keep paper content separate from the laboratory's shared class file.
+\end{itemize}
+\section{Methods and evidence}
+\label{sec:method}
+The diagram, equation, and table below present the same method from three perspectives. Text labels identify each component even when the paper is printed in grayscale.
+\subsection{A compact method diagram}
+A method figure should communicate the sequence of operations before introducing implementation details. \Cref{fig:workflow} uses native vector graphics, with the proposed component highlighted in blue.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=8mm,>=Latex,
+ block/.style={draw=Muted!35,rounded corners=2mm,minimum height=14mm,text width=36mm,align=center,font=\sffamily\small}]
+\node[block,fill=PaperTint] (data) {Input observations\\\footnotesize Samples and context};
+\node[block,right=of data,fill=MMLabBlue,draw=MMLabBlue,text=white] (model) {Proposed method\\\footnotesize Learn a representation};
+\node[block,right=of model,fill=PaperTint] (eval) {Evaluation\\\footnotesize Measure and compare};
+\draw[->,thick,Muted] (data)--(model);
+\draw[->,thick,Muted] (model)--(eval);
+\end{tikzpicture}
+\caption{An illustrative research workflow. The blue block marks the central method; the surrounding blocks provide context.}
+\label{fig:workflow}
+\end{figure}
+% Optional: comment out the next line to omit the Contents page.
+\papercontents
+\subsection{Equations and notation}
+Let $\mathcal{D}=\{(x_i,y_i)\}_{i=1}^{N}$ denote a training set and let $f_\theta$ be a parameterized predictor. An illustrative regularized objective is
+\begin{equation}
+\label{eq:objective}
+\mathcal{L}(\theta)=\frac{1}{N}\sum_{i=1}^{N}\ell\bigl(f_\theta(x_i),y_i\bigr)+\lambda\lVert\theta\rVert_2^2.
+\end{equation}
+Here, $\lambda\geq0$ controls the regularization strength. Define each symbol near its first use and refer to \cref{eq:objective} when discussing the objective. This keeps the presentation self-contained.
+\subsection{Tables and comparisons}
+\Cref{tab:results} demonstrates a three-rule table. Align numerical columns, state the direction of improvement, and distinguish measured results from placeholders.
+\begin{table}[ht]
+\centering
+\caption{Illustrative values for layout demonstration only; these are not experimental findings. Bold type identifies the best sample value in each column.}
+\label{tab:results}
+\begin{tabularx}{0.92\linewidth}{Xrrr}
+\toprule
+\textbf{Method} & \textbf{Score $\uparrow$} & \textbf{Error $\downarrow$} & \textbf{Time (s) $\downarrow$}\\
+\midrule
+Baseline A & 72.4 & 0.184 & 1.32\\
+Baseline B & 75.1 & 0.162 & 1.18\\
+\rowcolor{PaperTint} Proposed method & \textbf{78.6} & \textbf{0.139} & \textbf{1.05}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{keypoint}
+Use deep blue for structure and emphasis. In figures, pair color with labels, markers, or line styles. Keep long body paragraphs in dark ink for comfortable reading.
+\end{keypoint}
+\section{Conclusion}
+The template combines a prominent title, compact identity block, and restrained abstract panel with a conventional technical body. The appendix demonstrates reproducibility notes and supplementary material using the same visual system.
+\section*{Acknowledgments}
+Replace this paragraph with funding sources, institutional support, and relevant acknowledgments. Remove this section if it is not needed.
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage
+\appendix
+\section{Reproducibility and supplementary material}
+\label{sec:appendix}
+Supplementary material continues in the same document. Use appendix sections for details that support the main argument, including evaluation protocols, additional figures, and proofs.
+\subsection{Example experimental configuration}
+\begin{table}[ht]
+\centering
+\caption{A sample configuration table. All entries are placeholders.}
+\begin{tabularx}{0.85\linewidth}{Xl}
+\toprule
+\textbf{Parameter} & \textbf{Example value}\\
+\midrule
+Optimizer & AdamW\\
+Learning rate & $3\times10^{-4}$\\
+Batch size & 64\\
+Random seeds & 0, 1, 2\\
+Evaluation split & Held-out validation set\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Example theorem and proof}
+\begin{proposition}
+If $\ell(f_\theta(x_i),y_i)\geq0$ for every $i$ and $\lambda\geq0$, the objective in \cref{eq:objective} is nonnegative.
+\end{proposition}
+\begin{proof}
+The average of nonnegative loss terms is nonnegative. The squared Euclidean norm is nonnegative, as is its product with $\lambda$. Their sum is therefore nonnegative.
+\end{proof}
+\subsection{Reporting checklist}
+Report data provenance, preprocessing, train--test separation, hyperparameters, compute resources, and uncertainty estimates. Provide enough detail for another researcher to reproduce the key comparison. Disclose material limitations alongside the corresponding claims.
+\end{document}

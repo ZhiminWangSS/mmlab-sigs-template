@@ -1,0 +1,122 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{mmlab-sigs}[2026/12/18 mmlab@SIGS preprint template v1.5]
+\LoadClass[11pt,a4paper]{article}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[table]{xcolor}
+\RequirePackage{amsmath,amsthm}
+\RequirePackage{newtxtext,newtxmath}
+\RequirePackage[scaled=0.95]{sourcesanspro}
+\RequirePackage[margin=25mm,top=23mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{MMLabBlue}{HTML}{00247F}
+\definecolor{PaperTint}{HTML}{F3F5FA}
+\definecolor{Ink}{HTML}{20232B}
+\definecolor{TitleNavy}{HTML}{20364B}
+\definecolor{Muted}{HTML}{626A78}
+\RequirePackage{microtype,graphicx,booktabs,tabularx,enumitem}
+\RequirePackage[export]{adjustbox}
+\RequirePackage{titlesec,fancyhdr}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{caption,subcaption}
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage{hyperref}
+\RequirePackage[nameinlink,noabbrev]{cleveref}
+\hypersetup{colorlinks=true,allcolors=MMLabBlue,pdfborder={0 0 0}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlist{nosep,leftmargin=1.5em,topsep=4pt}
+\titleformat{\section}{\sffamily\bfseries\large\color{MMLabBlue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{15pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\captionsetup{font=small,labelfont={sf,bf,color=MMLabBlue},labelsep=period,skip=7pt}
+\newcommand{\labname}[1]{\def\lab@name{#1}}
+\newcommand{\shorttitle}[1]{\def\lab@short{#1}}
+\newcommand{\affiliations}[1]{\def\lab@affil{#1}}
+\newcommand{\authornotes}[1]{\def\lab@notes{#1}}
+\newcommand{\paperabstract}[1]{\def\lab@abstract{#1}}
+\newcommand{\paperlinks}[1]{\def\lab@links{#1}}
+\newcommand{\lablogo}[1]{\def\lab@logo{#1}}
+\newcommand{\universitylogo}[1]{\def\lab@universitylogo{#1}}
+\def\lab@name{mmlab@SIGS}
+\def\lab@short{}\def\lab@universitylogo{}
+\def\lab@affil{}\def\lab@notes{}\def\lab@abstract{}\def\lab@links{}\def\lab@logo{}
+\date{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\color{Muted}\lab@name}
+\fancyhead[R]{}
+\fancyfoot[L]{\sffamily\scriptsize\color{Muted}Research preprint}
+\fancyfoot[R]{\sffamily\small\color{MMLabBlue}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{opening}{\fancyhf{} }
+\renewcommand{\maketitle}{%
+ \thispagestyle{opening}%
+ \begingroup
+ \setlength{\parskip}{0pt}%
+ \sffamily\color{Ink}%
+ % Give only the title block the wider cover margins.
+ \vspace*{\dimexpr-7mm-\topskip\relax}%
+ \noindent\makebox[\linewidth][c]{%
+ \begin{minipage}{\dimexpr\linewidth+14mm\relax}
+ \setlength{\parskip}{0pt}%
+ \noindent
+ \ifx\lab@universitylogo\@empty\else
+   \includegraphics[height=10mm,valign=c]{\lab@universitylogo}%
+   \hspace{2.6mm}\adjustbox{valign=c}{\color{black!25}\rule{.4pt}{8.4mm}}\hspace{2.6mm}%
+ \fi
+ \ifx\lab@logo\@empty
+   \adjustbox{valign=c}{\resizebox*{!}{5.5mm}{\color{MMLabBlue}\bfseries\lab@name}}%
+ \else
+   \includegraphics[height=9.5mm,valign=c]{\lab@logo}%
+ \fi
+ \hfill{\fontsize{8}{10}\selectfont\color{Muted}\@date}\par
+ \vspace{2mm}{\color{TitleNavy!35}\hrule height .5pt}\vspace{3mm}
+ \centering
+ {\fontsize{18}{21.5}\selectfont\bfseries\color{black}\hyphenpenalty=10000\@title\par}
+ \ifx\@author\@empty\else
+   \vspace{2.5mm}{\fontsize{9.5}{12.5}\selectfont\bfseries\@author\par}%
+ \fi
+ \ifx\lab@affil\@empty\else
+   \vspace{1.5mm}{\fontsize{8.8}{11}\selectfont\color{Muted}\lab@affil\par}%
+ \fi
+ \ifx\lab@notes\@empty\else
+   \vspace{1.5pt}{\fontsize{8}{10}\selectfont\color{Muted}\lab@notes\par}%
+ \fi
+ \ifx\lab@links\@empty\else
+   \vspace{2mm}{\fontsize{8.6}{11}\selectfont\lab@links\par}%
+ \fi
+ \end{minipage}}\par
+ \ifx\lab@abstract\@empty\else
+   \begin{tcolorbox}[enhanced,breakable,colback=MMLabBlue!3,colframe=MMLabBlue!18,
+     boxrule=.4pt,boxsep=0pt,arc=1.8mm,left=4mm,right=4mm,top=2.6mm,bottom=2.6mm,
+     before skip=3mm,after skip=0pt]
+   {\sffamily\fontsize{8.5}{10}\selectfont\bfseries\color{MMLabBlue}\textls[160]{ABSTRACT}%
+    \hspace{2mm}{\color{MMLabBlue!22}\leaders\hrule height .95mm depth -.82mm\hfill\kern0pt}\par}
+   \vspace{1.2mm}%
+   {\rmfamily\fontsize{10}{12.5}\selectfont\color{black}\emergencystretch=1.5em
+    \ignorespaces\lab@abstract\par}
+   \end{tcolorbox}%
+ \fi
+ \endgroup
+}
+% Optional standalone contents page, listing sections and subsections.
+\newcommand{\papercontents}{%
+  \clearpage
+  \begingroup
+    \c@tocdepth=2\relax
+    \setlength{\parskip}{2pt}%
+    \hypersetup{linktoc=all}%
+    \tableofcontents
+  \endgroup
+  \clearpage
+}
+\newtcolorbox{keypoint}[1][Key observation]{enhanced,breakable,colback=PaperTint,
+ colframe=PaperTint,boxrule=0pt,arc=1mm,left=4mm,right=4mm,top=3mm,bottom=3mm,
+ title=#1,coltitle=MMLabBlue,fonttitle=\sffamily\bfseries,colbacktitle=PaperTint}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\AtBeginDocument{\color{Ink}}
+\endinput
